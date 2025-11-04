@@ -1,0 +1,40 @@
+from collections import deque
+
+# example adjacency list (tree/graph)
+graph = {
+    'A': ['B', 'C'],
+    'B': [],          # leaf
+    'C': ['D', 'E'],
+    'D': [],          # leaf
+    'E': []           # leaf
+}
+
+# DFS (recursive)
+def dfs(graph, start, visited=None, order=None):
+    if visited is None:
+        visited = set()
+    if order is None:
+        order = []
+    visited.add(start)
+    order.append(start)
+    for neigh in graph[start]:
+        if neigh not in visited:
+            dfs(graph, neigh, visited, order)
+    return order
+
+# BFS (iterative)
+def bfs(graph, start):
+    visited = set([start])
+    q = deque([start])
+    order = []
+    while q:
+        node = q.popleft()
+        order.append(node)
+        for neigh in graph[node]:
+            if neigh not in visited:
+                visited.add(neigh)
+                q.append(neigh)
+    return order
+
+print("DFS order:", dfs(graph, 'A'))   # e.g. ['A','B','C','D','E']
+print("BFS order:", bfs(graph, 'A'))   # ['A','B','C','D','E']
